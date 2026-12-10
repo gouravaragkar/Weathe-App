@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weatherly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1 class="title">Weatherly</h1>
+      <p class="subtitle">Live weather for any city in the world</p>
+    </header>
+
+    <section class="card form-card">
+      <form id="weather-form" novalidate>
+        <div class="field">
+          <label for="api-key">OpenWeatherMap API Key</label>
+          <input
+            id="api-key"
+            name="apiKey"
+            type="password"
+            placeholder="Enter your API key"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="city">City</label>
+            <input
+              id="city"
+              name="city"
+              type="text"
+              placeholder="e.g. London"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input
+              id="country"
+              name="country"
+              type="text"
+              placeholder="e.g. GB"
+              autocomplete="off"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn">Get Weather</button>
+      </form>
+    </section>
+
+    <section class="card result-card" id="result-card" hidden>
+      <div class="result-header">
+        <h2 id="location">—</h2>
+        <p id="condition">—</p>
+      </div>
+      <div class="temp">
+        <span id="temperature">—</span><span class="unit">°C</span>
+      </div>
+      <div class="details" id="details"></div>
+    </section>
+
+    <p class="message" id="message" hidden></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
